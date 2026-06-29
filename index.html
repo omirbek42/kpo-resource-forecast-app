@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КПО — Инструмент прогнозирования ресурсов Бизнес-плана</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Инструмент прогнозирования ресурсов Бизнес-плана КПО</h1>
+  <nav class="tabs" id="tabs">
+    <button data-tab="input" class="tab-btn active">Входные данные</button>
+    <button data-tab="assumptions" class="tab-btn">Нормативы / допущения</button>
+    <button data-tab="production" class="tab-btn">Производство</button>
+    <button data-tab="hr" class="tab-btn">Персонал (HR)</button>
+    <button data-tab="finance" class="tab-btn">Бухгалтерия / Финансы</button>
+    <button data-tab="tru" class="tab-btn">Реестр ТРУ</button>
+    <button data-tab="dashboard" class="tab-btn">Свод / Дашборд</button>
+  </nav>
+</header>
+
+<main>
+  <section id="input" class="tab-panel active">
+    <h2>Целевой объём продаж</h2>
+    <p class="hint">Задайте плановый и базовый объём продаж на год. Все зависимые блоки пересчитываются автоматически.</p>
+    <table class="grid">
+      <thead><tr><th>Показатель</th><th>База</th><th>План</th><th>Единица</th></tr></thead>
+      <tbody>
+        <tr><td>Нефть</td><td><input type="number" id="oilBase" value="1000000"></td><td><input type="number" id="oilPlan" value="1100000"></td><td>барр./год</td></tr>
+        <tr><td>Газ</td><td><input type="number" id="gasBase" value="500000"></td><td><input type="number" id="gasPlan" value="550000"></td><td>тыс. м³/год</td></tr>
+        <tr><td>Газовый конденсат</td><td><input type="number" id="condBase" value="200000"></td><td><input type="number" id="condPlan" value="220000"></td><td>барр./год</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="assumptions" class="tab-panel">
+    <h2>Нормативы и допущения <span class="badge">редактируемо</span></h2>
+    <p class="hint">Удельные коэффициенты — условные (типовые для отрасли), подлежат замене на фактические данные КПО.</p>
+    <table class="grid">
+      <thead><tr><th>Коэффициент</th><th>Значение</th><th>Единица</th></tr></thead>
+      <tbody>
+        <tr><td>Химия на барр. нефти</td><td><input type="number" step="0.01" id="kChem" value="0.05"></td><td>USD/барр.</td></tr>
+        <tr><td>Энергопотребление на барр. н.э.</td><td><input type="number" step="0.01" id="kEnergy" value="0.08"></td><td>USD/барр.</td></tr>
+        <tr><td>ППР (плановый ремонт) на барр.</td><td><input type="number" step="0.01" id="kPpr" value="0.03"></td><td>USD/барр.</td></tr>
+        <tr><td>КРС/ПРС на барр.</td><td><input type="number" step="0.01" id="kKrsPrs" value="0.02"></td><td>USD/барр.</td></tr>
+        <tr><td>Бурение новых скважин (доля от прироста плана)</td><td><input type="number" step="0.001" id="kDrill" value="0.15"></td><td>USD/барр. прироста</td></tr>
+        <tr><td>Транспорт на барр.</td><td><input type="number" step="0.01" id="kTransport" value="0.04"></td><td>USD/барр.</td></tr>
+        <tr><td>Численность производства на 100 тыс. барр.</td><td><input type="number" step="0.1" id="kHeadProd" value="2.5"></td><td>чел.</td></tr>
+        <tr><td>Численность ТОиР на 100 тыс. барр.</td><td><input type="number" step="0.1" id="kHeadToir" value="1.8"></td><td>чел.</td></tr>
+        <tr><td>Численность поддерживающих функций (% от произв.+ТОиР)</td><td><input type="number" step="0.01" id="kHeadSupport" value="0.25"></td><td>%</td></tr>
+        <tr><td>Средний ФОТ на сотрудника в год</td><td><input type="number" id="kSalary" value="45000"></td><td>USD/чел./год</td></tr>
+        <tr><td>Бюджет на обучение (% от ФОТ)</td><td><input type="number" step="0.001" id="kTraining" value="0.02"></td><td>%</td></tr>
+        <tr><td>Цена реализации нефти</td><td><input type="number" step="0.1" id="priceOil" value="70"></td><td>USD/барр.</td></tr>
+        <tr><td>Цена реализации газа</td><td><input type="number" step="0.1" id="priceGas" value="120"></td><td>USD/тыс. м³</td></tr>
+        <tr><td>Цена реализации конденсата</td><td><input type="number" step="0.1" id="priceCond" value="65"></td><td>USD/барр.</td></tr>
+        <tr><td>Резерв CAPEX (% от CAPEX)</td><td><input type="number" step="0.01" id="kCapexReserve" value="0.1"></td><td>%</td></tr>
+        <tr><td>Доля казахстанского содержания (целевая)</td><td><input type="number" step="0.01" id="kKzContent" value="0.4"></td><td>%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="production" class="tab-panel">
+    <h2>Блок «Производство»</h2>
+    <table class="grid" id="productionTable">
+      <thead><tr><th>Статья</th><th>Расчёт (формула)</th><th>Сумма, USD</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="hr" class="tab-panel">
+    <h2>Блок «Персонал»</h2>
+    <table class="grid" id="hrTable">
+      <thead><tr><th>Категория</th><th>Расчёт (формула)</th><th>Численность, чел.</th><th>ФОТ, USD</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="finance" class="tab-panel">
+    <h2>Блок «Бухгалтерия / Финансы»</h2>
+    <table class="grid" id="financeTable">
+      <thead><tr><th>Показатель</th><th>Расчёт (формула)</th><th>Сумма, USD</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="tru" class="tab-panel">
+    <h2>Итоговый реестр ТРУ</h2>
+    <table class="grid" id="truTable">
+      <thead><tr><th>Наименование</th><th>Тип</th><th>Департамент-инициатор</th><th>Количество</th><th>Цена, USD</th><th>Сумма, USD</th><th>Категория бюджета</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="dashboard" class="tab-panel">
+    <h2>Сводная панель Бизнес-плана</h2>
+    <div class="cards" id="dashboardCards"></div>
+    <h3>Сводка по департаментам (OPEX)</h3>
+    <table class="grid" id="summaryTable">
+      <thead><tr><th>Департамент</th><th>OPEX, USD</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Версия 1 · Расчёты в USD · Нормативы условные, подлежат замене на фактические данные КПО перед утверждением плана</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
